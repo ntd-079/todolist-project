@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>To Do List - Login & Register</title>
+  <script>
+    // Auto-redirect to dashboard if a valid (non-expired) token exists
+    (function () {
+      const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+      if (!token) return;
+      try {
+        const parts = token.split('.');
+        if (parts.length === 3) {
+          const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+          const payload = JSON.parse(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4)));
+          if (!payload.exp || payload.exp * 1000 > Date.now()) {
+            window.location.replace('dashboard.html');
+            return;
+          }
+        }
+      } catch (e) {}
+      ['token', 'currentUser', 'tokenExpiresAt'].forEach(k => {
+        localStorage.removeItem(k);
+        sessionStorage.removeItem(k);
+      });
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Space+Mono:wght@400;700&amp;family=Source+Sans+3:wght@400;600&amp;family=VT323&amp;display=swap" rel="stylesheet"/>
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#171e04",
+            "inverse-primary": "#bace90",
+            "primary-fixed-dim": "#bace90",
+            "on-background": "#1b1c1c",
+            "surface-tint": "#536431",
+            "background": "#fbf9f8",
+            "secondary": "#605f50",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#1d1c11",
+            "surface-container-high": "#eae8e7",
+            "secondary-fixed-dim": "#cac7b5",
+            "surface-container": "#f0eded",
+            "on-surface": "#1b1c1c",
+            "surface-dim": "#dcd9d9",
+            "outline-variant": "#c6c8b9",
+            "on-secondary-fixed-variant": "#49473a",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#fbffe4",
+            "secondary-container": "#e7e3d0",
+            "secondary-fixed": "#e7e3d0",
+            "on-primary-fixed-variant": "#3c4c1c",
+            "tertiary-fixed": "#dee7bc",
+            "primary-fixed": "#d5ebaa",
+            "outline": "#76786c",
+            "on-primary-container": "#faffe7",
+            "on-tertiary": "#ffffff",
+            "primary": "#50622f",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e4e2e1",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#45483d",
+            "on-secondary-container": "#676556",
+            "tertiary": "#57603e",
+            "surface-container-low": "#f6f3f2",
+            "surface": "#fbf9f8",
+            "primary-container": "#697b45",
+            "on-tertiary-fixed-variant": "#424a2b",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#f3f0f0",
+            "inverse-surface": "#303030",
+            "tertiary-fixed-dim": "#c2cba2",
+            "surface-container-highest": "#e4e2e1",
+            "surface-bright": "#fbf9f8",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#131f00",
+            'moss-green': '#7a8d55',
+            'moss-dark': '#647444',
+            'cream': '#fdfcf0',
+            'notebook-bg': '#ced9b6',
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            "button-text": ["Space Mono", "monospace"],
+            "label-pixel": ["Space Mono", "monospace"],
+            "pixel": ["VT323", "monospace"],
+            "headline-md": ["Space Grotesk", "sans-serif"],
+            "body-md": ["Source Sans 3", "sans-serif"],
+            "headline-lg": ["Space Grotesk", "sans-serif"],
+            "display-lg": ["Space Grotesk", "sans-serif"],
+            "body-lg": ["Source Sans 3", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="css/auth.css"/>
+</head>
+<body class="bg-background text-on-surface min-h-screen font-body-md flex flex-col justify-between bg-pattern relative overflow-x-hidden">
+
+  <!-- Header Navigation -->
+  <header class="w-full px-8 py-6 flex items-center justify-between z-20">
+    <a href="landing.html" class="flex items-center gap-3 group">
+      <span class="font-headline-md text-2xl tracking-tight text-primary">To Do List</span>
+    </a>
+    
+    <a href="landing.html" class="flex items-center gap-2 font-label-pixel text-on-surface-variant hover:text-primary transition-colors text-sm">
+      <span class="material-symbols-outlined text-lg">arrow_back</span>
+      Back to Home
+    </a>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="flex-1 flex items-center justify-center px-4 py-8 relative z-10">
+    <div class="w-full max-w-md">
+      
+      <!-- Card Container -->
+      <div class="pixel-card bg-secondary-fixed rounded-3xl p-8 relative overflow-hidden">
+        
+        <!-- Decorative Floating Badges -->
+        <div class="absolute -top-3 -right-3 w-12 h-12 bg-primary-fixed rounded-2xl flex items-center justify-center border-2 border-primary rotate-12 shadow-sm">
+          <span class="material-symbols-outlined text-primary text-2xl">nest_eco_leaf</span>
+        </div>
+
+        <!-- Header Titles -->
+        <div class="text-center mb-6">
+          <h1 id="form-title" class="font-headline-lg text-3xl font-bold text-primary mb-2">Welcome Back!</h1>
+          <p id="form-subtitle" class="font-label-pixel text-xs text-on-surface-variant leading-relaxed">
+            Enter your credentials to continue nurturing your garden.
+          </p>
+        </div>
+
+        <!-- Alert Message Container -->
+        <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl font-label-pixel text-xs border text-center font-bold"></div>
+
+        <!-- Auth Tabs Switcher -->
+        <div class="grid grid-cols-2 gap-2 bg-surface-container-high p-1.5 rounded-2xl mb-6 border border-outline-variant/40">
+          <button id="login-tab" class="py-2.5 font-label-pixel text-sm rounded-xl font-bold transition-all bg-primary text-white shadow-sm">
+            LOGIN
+          </button>
+          <button id="register-tab" class="py-2.5 font-label-pixel text-sm rounded-xl font-bold transition-all bg-surface-container text-on-surface-variant hover:text-primary">
+            REGISTER
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label class="block font-label-pixel text-xs text-on-surface-variant uppercase mb-1 font-bold">Email or Username</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">mail</span>
+              <input type="text" required placeholder="gardener@sprout.com" class="w-full bg-white border border-outline-variant rounded-xl pl-10 pr-4 py-3 font-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary text-sm shadow-inner"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-label-pixel text-xs text-on-surface-variant uppercase mb-1 font-bold">Password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">lock</span>
+              <input type="password" required placeholder="••••••••" class="w-full bg-white border border-outline-variant rounded-xl pl-10 pr-4 py-3 font-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary text-sm shadow-inner"/>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-label-pixel pt-1">
+            <label class="flex items-center gap-2 cursor-pointer text-on-surface-variant">
+              <input id="remember-me" type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary w-4 h-4"/>
+              <span>Remember me (30 days)</span>
+            </label>
+            <a href="#" class="text-primary hover:underline font-bold">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="pixel-button w-full bg-primary text-on-primary py-3.5 rounded-xl font-pixel text-2xl tracking-wider uppercase border-2 border-on-primary-fixed transition-transform hover:scale-[1.02] active:scale-95 mt-4">
+            ENTER GARDEN
+          </button>
+        </form>
+
+        <!-- REGISTER FORM (Hidden by default) -->
+        <form id="register-form" class="space-y-4 hidden">
+          <div>
+            <label class="block font-label-pixel text-xs text-on-surface-variant uppercase mb-1 font-bold">Username</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">person</span>
+              <input type="text" required placeholder="PixelGardener" class="w-full bg-white border border-outline-variant rounded-xl pl-10 pr-4 py-3 font-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary text-sm shadow-inner"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-label-pixel text-xs text-on-surface-variant uppercase mb-1 font-bold">Email Address</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">mail</span>
+              <input type="email" required placeholder="gardener@sprout.com" class="w-full bg-white border border-outline-variant rounded-xl pl-10 pr-4 py-3 font-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary text-sm shadow-inner"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-label-pixel text-xs text-on-surface-variant uppercase mb-1 font-bold">Password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">lock</span>
+              <input type="password" required placeholder="••••••••" class="w-full bg-white border border-outline-variant rounded-xl pl-10 pr-4 py-3 font-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary text-sm shadow-inner"/>
+            </div>
+          </div>
+
+          <button type="submit" class="pixel-button w-full bg-primary text-on-primary py-3.5 rounded-xl font-pixel text-2xl tracking-wider uppercase border-2 border-on-primary-fixed transition-transform hover:scale-[1.02] active:scale-95 mt-4">
+            CREATE ACCOUNT
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+
+
+  <!-- External Script -->
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>

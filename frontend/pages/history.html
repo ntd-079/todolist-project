@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Forest Log - Green Productivity</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;family=Source+Sans+3:ital,wght@0,200..900;1,200..900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#707855",
+            "primary-fixed-dim": "#bace90",
+            "surface-dim": "#dcd9d9",
+            "primary": "#50622f",
+            "on-secondary-container": "#676556",
+            "surface-variant": "#e4e2e1",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e4e2e1",
+            "secondary-container": "#e7e3d0",
+            "surface-bright": "#fbf9f8",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#cac7b5",
+            "surface": "#fbf9f8",
+            "on-surface-variant": "#45483d",
+            "on-tertiary-fixed": "#171e04",
+            "tertiary": "#57603e",
+            "inverse-on-surface": "#f3f0f0",
+            "tertiary-fixed-dim": "#c2cba2",
+            "background": "#fbf9f8",
+            "tertiary-fixed": "#dee7bc",
+            "surface-container-high": "#eae8e7",
+            "secondary-fixed": "#e7e3d0",
+            "on-error": "#ffffff",
+            "inverse-primary": "#bace90",
+            "on-background": "#1b1c1c",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#697b45",
+            "on-primary-fixed-variant": "#3c4c1c",
+            "on-tertiary-fixed-variant": "#424a2b",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#605f50",
+            "inverse-surface": "#303030",
+            "surface-tint": "#536431",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "primary-fixed": "#d5ebaa",
+            "surface-container": "#f0eded",
+            "on-primary-fixed": "#131f00",
+            "on-primary-container": "#faffe7",
+            "on-tertiary-container": "#fbffe4",
+            "surface-container-low": "#f6f3f2",
+            "outline": "#76786c",
+            "outline-variant": "#c6c8b9",
+            "on-surface": "#1b1c1c",
+            "on-secondary-fixed": "#1d1c11",
+            "on-secondary-fixed-variant": "#49473a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "xs": "0.5rem",
+            "sm": "1rem",
+            "container-padding": "2rem",
+            "unit": "4px",
+            "md": "1.5rem",
+            "lg": "2rem",
+            "xl": "3rem"
+          },
+          "fontFamily": {
+            "label-pixel": ["Space Mono"],
+            "button-text": ["Space Mono"],
+            "display-lg": ["Space Grotesk"],
+            "body-md": ["\"Source Sans 3\""],
+            "body-lg": ["\"Source Sans 3\""],
+            "headline-md": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "label-pixel": ["14px", {"lineHeight": "1.2", "fontWeight": "400"}],
+            "button-text": ["16px", {"lineHeight": "1", "fontWeight": "700"}],
+            "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+
+  <!-- External History CSS -->
+  <link rel="stylesheet" href="css/history.css">
+</head>
+<body class="flex min-h-screen overflow-hidden text-on-surface">
+  <div class="flex h-screen overflow-hidden w-full">
+    <!-- SideNavBar Navigation Shell -->
+
+    <!-- Main Content Canvas -->
+    <main class="flex-1 flex flex-col min-w-0 bg-transparent custom-scrollbar overflow-y-auto relative z-10">
+      <!-- Top App Bar -->
+      <header class="flex justify-between items-center w-full sticky top-0 z-40 bg-background/80 backdrop-blur-sm py-md px-lg border-b border-outline-variant/20 relative">
+        <!-- Left: Brand Name -->
+        <div class="flex items-center">
+          <a href="dashboard.html" class="font-label-pixel text-headline-md text-primary uppercase">To Do List</a>
+        </div>
+
+        <!-- Center: Navigation Links (Dashboard & History) -->
+        <nav class="absolute left-1/2 -translate-x-1/2 flex items-center gap-sm font-label-pixel text-xs">
+          <a href="dashboard.html" id="nav-dashboard-btn" class="px-4 py-1.5 rounded-xl font-bold text-on-surface-variant hover:text-primary hover:bg-primary-container/20 transition-colors cursor-pointer">
+            Dashboard
+          </a>
+          <a href="history.html" id="nav-history-btn" class="px-4 py-1.5 rounded-xl font-bold bg-primary text-white transition-colors cursor-pointer shadow-sm">
+            History
+          </a>
+        </nav>
+
+        <!-- Right: User info & Logout -->
+        <div class="flex items-center gap-md">
+          <div id="user-info-badge" class="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-surface-container rounded-lg border border-outline-variant/40">
+            <span class="material-symbols-outlined text-sm text-primary">person</span>
+            <span id="user-greeting" class="font-label-pixel text-xs text-on-surface-variant font-bold"></span>
+          </div>
+          <a href="landing.html" id="logout-btn" class="bg-outline-variant/30 text-on-surface-variant hover:bg-error-container hover:text-error px-md py-sm font-button-text text-xs uppercase rounded-lg transition-colors flex items-center gap-1 cursor-pointer">
+            <span class="material-symbols-outlined text-base">logout</span>
+            Logout
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <div class="flex-1 max-w-[1200px] mx-auto w-full px-lg py-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <!-- Left: Timeline Section -->
+          <div class="lg:col-span-8">
+            <div class="flex items-center justify-between mb-lg">
+              <h3 class="font-headline-md text-headline-md text-white font-bold drop-shadow-sm">Past Harvests</h3>
+            </div>
+
+            <!-- Log Timeline Container (Default Empty State) -->
+            <div id="history-container">
+              <div class="parchment-card p-xl rounded-xl flex flex-col items-center justify-center text-center space-y-md border border-dashed border-outline-variant">
+                <div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary text-4xl">history_edu</span>
+                </div>
+                <div>
+                  <h5 class="font-headline-md text-headline-md text-on-surface mb-2">No Harvest History Yet</h5>
+                  <p class="font-label-pixel text-xs text-outline max-w-md leading-relaxed">You haven't completed any tasks yet. Complete active tasks in your dashboard to start growing your forest log history!</p>
+                </div>
+                <a href="dashboard.html" class="px-5 py-2.5 bg-primary text-on-primary rounded-xl font-label-pixel text-xs hover:bg-primary-container transition-all shadow-md inline-flex items-center gap-2 mt-2">
+                  <span class="material-symbols-outlined text-base">add_task</span> Go to Dashboard
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Summary Sidebar -->
+          <div class="lg:col-span-4 space-y-lg lg:pt-[63px]">
+            <!-- Month Summary Widget -->
+            <div class="bg-secondary-container p-lg rounded-xl border border-outline-variant shadow-sm">
+              <h3 class="font-headline-md text-headline-md text-secondary mb-4">Harvest Summary</h3>
+              <div class="space-y-6">
+                <div>
+                  <p class="text-xs font-label-pixel uppercase text-on-secondary-fixed-variant mb-1">Total Completed</p>
+                  <div class="flex items-baseline gap-2">
+                    <span id="summary-total" class="font-display-lg text-display-lg text-primary">0</span>
+                    <span class="font-label-pixel text-outline text-sm">tasks</span>
+                  </div>
+                </div>
+                <div class="p-4 bg-background/50 rounded-lg border border-outline-variant/30">
+                  <p class="text-xs font-label-pixel uppercase text-on-secondary-fixed-variant mb-2">Most Productive Day</p>
+                  <div class="flex justify-between items-center">
+                    <span id="summary-productive-day" class="font-headline-md text-on-surface">-</span>
+                    <span id="summary-productive-count" class="font-label-pixel text-primary">0 Tasks</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mini Calendar Navigation -->
+            <div class="bg-surface-container p-md rounded-xl border border-outline-variant">
+              <div class="flex items-center justify-between mb-4">
+                <span id="mini-calendar-month-year" class="font-label-pixel font-bold text-on-surface">July 2026</span>
+                <div class="flex gap-2">
+                  <span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">chevron_left</span>
+                  <span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">chevron_right</span>
+                </div>
+              </div>
+              <div id="mini-calendar-days" class="grid grid-cols-7 gap-1 text-center">
+                <!-- Dynamically rendered days -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Atmosphere -->
+  <div class="fixed bottom-8 right-8 pointer-events-none opacity-20 z-0">
+    <span class="material-symbols-outlined text-[200px] text-white rotate-12">park</span>
+  </div>
+
+  <!-- Mobile Navigation (Bottom Nav) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container border-t border-outline-variant px-gutter py-xs flex justify-between items-center z-50">
+    <a href="dashboard.html" class="flex flex-col items-center gap-1 text-on-surface-variant p-2">
+      <span class="material-symbols-outlined">grid_view</span>
+      <span class="font-label-pixel text-[10px]">Home</span>
+    </a>
+    <a href="history.html" class="flex flex-col items-center gap-1 text-primary p-2">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+      <span class="font-label-pixel text-[10px]">Log</span>
+    </a>
+    <a href="dashboard.html" class="w-12 h-12 -mt-8 bg-primary rounded-full flex items-center justify-center text-on-primary shadow-lg border-2 border-background">
+      <span class="material-symbols-outlined">add</span>
+    </a>
+    <button class="flex flex-col items-center gap-1 text-on-surface-variant p-2">
+      <span class="material-symbols-outlined">nest_eco_leaf</span>
+      <span class="font-label-pixel text-[10px]">Seeds</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 text-on-surface-variant p-2">
+      <span class="material-symbols-outlined">settings</span>
+      <span class="font-label-pixel text-[10px]">Menu</span>
+    </button>
+  </nav>
+
+  <!-- External History JS -->
+  <script src="js/api.js" defer></script>
+  <script src="js/history.js" defer></script>
+</body>
+</html>

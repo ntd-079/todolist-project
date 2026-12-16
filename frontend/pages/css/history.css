@@ -1,0 +1,47 @@
+/* Custom styling for History Page */
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.parchment-card {
+    background-color: #f7f3e8; /* Soft parchment color */
+    border: 1px solid #AFB890;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.parchment-card:active {
+    transform: translateY(2px);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.pixel-border {
+    box-shadow: 0 0 0 2px #50622f;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #e7e3d0;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #afb890;
+    border-radius: 99px;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 1.5rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, #AFB890, #AFB890 4px, transparent 4px, transparent 8px);
+}
+
+body {
+    background-color: #50622f; /* Primary Olive background matching dashboard */
+}

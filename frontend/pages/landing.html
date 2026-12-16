@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>To Do List - Landing</title>
+  <script>
+    // Auto-redirect to dashboard if a valid (non-expired) token exists
+    (function () {
+      const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+      if (!token) return;
+      try {
+        const parts = token.split('.');
+        if (parts.length === 3) {
+          const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+          const payload = JSON.parse(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4)));
+          if (!payload.exp || payload.exp * 1000 > Date.now()) {
+            window.location.replace('dashboard.html');
+            return;
+          }
+        }
+      } catch (e) {}
+      ['token', 'currentUser', 'tokenExpiresAt'].forEach(k => {
+        localStorage.removeItem(k);
+        sessionStorage.removeItem(k);
+      });
+    })();
+  </script>
+  
+  <!-- Tailwind CSS v3 with plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Google Fonts for the "Moss & Pixel" aesthetic -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Space+Mono:wght@400;700&amp;family=Source+Sans+3:wght@400;600&amp;family=VT323&amp;display=swap" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#171e04",
+            "inverse-primary": "#bace90",
+            "primary-fixed-dim": "#bace90",
+            "on-background": "#1b1c1c",
+            "surface-tint": "#536431",
+            "background": "#fbf9f8",
+            "secondary": "#605f50",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#1d1c11",
+            "surface-container-high": "#eae8e7",
+            "secondary-fixed-dim": "#cac7b5",
+            "surface-container": "#f0eded",
+            "on-surface": "#1b1c1c",
+            "surface-dim": "#dcd9d9",
+            "outline-variant": "#c6c8b9",
+            "on-secondary-fixed-variant": "#49473a",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#fbffe4",
+            "secondary-container": "#e7e3d0",
+            "secondary-fixed": "#e7e3d0",
+            "on-primary-fixed-variant": "#3c4c1c",
+            "tertiary-fixed": "#dee7bc",
+            "primary-fixed": "#d5ebaa",
+            "outline": "#76786c",
+            "on-primary-container": "#faffe7",
+            "on-tertiary": "#ffffff",
+            "primary": "#50622f",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e4e2e1",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#45483d",
+            "on-secondary-container": "#676556",
+            "tertiary": "#57603e",
+            "surface-container-low": "#f6f3f2",
+            "surface": "#fbf9f8",
+            "primary-container": "#697b45",
+            "on-tertiary-fixed-variant": "#424a2b",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#f3f0f0",
+            "inverse-surface": "#303030",
+            "tertiary-fixed-dim": "#c2cba2",
+            "surface-container-highest": "#e4e2e1",
+            "tertiary-container": "#707855",
+            "surface-bright": "#fbf9f8",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#131f00",
+            'moss-green': '#7a8d55',
+            'moss-dark': '#647444',
+            'cream': '#fdfcf0',
+            'notebook-bg': '#ced9b6',
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "lg": "2rem",
+            "gutter": "1.5rem",
+            "xl": "3rem",
+            "md": "1.5rem",
+            "xs": "0.5rem",
+            "unit": "4px",
+            "container-padding": "2rem",
+            "sm": "1rem"
+          },
+          fontFamily: {
+            "button-text": ["Space Mono", "monospace"],
+            "label-pixel": ["Space Mono", "monospace"],
+            "pixel": ["VT323", "monospace"],
+            "headline-md": ["Space Grotesk", "sans-serif"],
+            "body-md": ["Source Sans 3", "sans-serif"],
+            "headline-lg": ["Space Grotesk", "sans-serif"],
+            "display-lg": ["Space Grotesk", "sans-serif"],
+            "body-lg": ["Source Sans 3", "sans-serif"]
+          },
+          fontSize: {
+            "button-text": ["16px", {"lineHeight": "1", "fontWeight": "700"}],
+            "label-pixel": ["14px", {"lineHeight": "1.2", "fontWeight": "400"}],
+            "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="css/landing.css"/>
+</head>
+<body class="bg-background text-on-surface min-h-screen font-body-md flex flex-col">
+  <!-- BEGIN: Navigation -->
+  <nav class="w-full px-container-padding py-md bg-surface-container-lowest/80 backdrop-blur-sm sticky top-0 z-50 border-b border-outline-variant/30">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-xs">
+        <span class="font-headline-md text-xl tracking-tight">To Do List</span>
+      </div>
+      <div class="flex items-center">
+        <a href="login.html" class="bg-primary text-on-primary px-4 py-2 rounded-lg font-button-text hover:bg-primary-container transition-all">
+          Login
+        </a>
+      </div>
+    </div>
+  </nav>
+  <!-- END: Navigation -->
+
+  <main class="flex-1 flex flex-col items-center justify-center relative overflow-hidden bg-pattern">
+    <!-- BEGIN: Hero Content Wrapper -->
+    <div class="container mx-auto max-w-6xl px-container-padding grid grid-cols-1 lg:grid-cols-2 gap-xl items-center py-xl relative z-10">
+      <!-- Left Column: Copy -->
+      <div class="flex flex-col items-start text-left space-y-md order-2 lg:order-1 px-4 sm:px-8 lg:px-0 lg:pl-16 xl:pl-24">
+        <h1 class="text-display-lg md:text-7xl text-primary font-bold leading-tight">
+          To Do <br/>List
+        </h1>
+        <p class="text-body-lg text-on-surface-variant max-w-md leading-relaxed">
+          Grow your habits, one seed at a time. A playful, pixel-perfect tool designed to help you focus on what matters while nurturing your digital garden.
+        </p>
+        <div class="pt-sm">
+          <a href="login.html" class="pixel-button inline-flex bg-primary text-on-primary px-10 py-4 text-4xl font-pixel border-4 border-on-primary-fixed rounded-sm transition-all hover:scale-105 active:scale-95 items-center gap-4 cursor-pointer" data-purpose="start-button">
+            START NOW
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Illustration -->
+      <div class="flex items-center justify-center order-1 lg:order-2">
+        <div class="relative w-full max-w-[450px]">
+          <!-- Layered backgrounds for depth -->
+          <div class="absolute -inset-4 bg-tertiary-fixed-dim/20 rounded-[48px] rotate-3 blur-2xl"></div>
+          <div class="bg-notebook-bg w-full aspect-square rounded-[48px] border-[6px] border-on-surface/90 flex items-center justify-center main-card-shadow overflow-hidden relative">
+            <!-- Notebook Content -->
+            <img alt="To-Do List Illustration" class="w-full h-full object-cover" src="../assets/images/to%20do%20list.png"/>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END: Hero Content Wrapper -->
+
+    <!-- Subtle Scanline / Lo-fi Texture Overlay -->
+    <div class="absolute inset-0 pointer-events-none opacity-[0.02] bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,3px_100%]"></div>
+  </main>
+
+
+
+  <!-- Script logic linked from external file -->
+  <script src="js/landing.js" defer></script>
+</body>
+</html>

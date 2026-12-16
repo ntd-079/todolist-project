@@ -1,0 +1,25 @@
+/* Custom styling for Auth (Login & Register) Page */
+
+.pixel-button {
+  box-shadow: 
+    inset -4px -4px 0px 0px #3c4c1c,
+    inset 4px 4px 0px 0px #bace90;
+  image-rendering: pixelated;
+}
+
+.pixel-button:active {
+  box-shadow: 
+    inset 4px 4px 0px 0px #3c4c1c,
+    inset -4px -4px 0px 0px #bace90;
+  transform: translateY(2px);
+}
+
+.pixel-card {
+  border: 2px solid #AFB890;
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.12), 8px 8px 0px 0px rgba(83, 100, 49, 0.2);
+}
+
+.bg-pattern {
+  background-image: radial-gradient(#7a8d55 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+}
